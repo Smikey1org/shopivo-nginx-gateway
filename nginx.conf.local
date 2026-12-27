@@ -1,0 +1,86 @@
+events {}
+
+http {
+    upstream auth_service {
+        server shopivo-auth:5001;
+    }
+
+    upstream product_service {
+        server shopivo-product:5002;
+    }
+
+    upstream cart_service {
+        server shopivo-cart:5003;
+    }
+
+    upstream order_service {
+        server shopivo-order:5004;
+    }
+
+    # =====================================
+    # CORS CONFIGURATION
+    # =====================================
+
+    map $http_origin $cors_origin {
+        default "";
+        "http://shopivo.online:6500" $http_origin;
+    }
+
+    server {
+        listen 80;
+        server_name shopivo.online www.shopivo.online localhost;
+
+        # =====================================
+        # CORS HEADERS
+        # =====================================
+
+        add_header Access-Control-Allow-Origin $cors_origin always;
+        add_header Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary Origin always;
+
+        # Handle preflight requests
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        # =====================================
+        # COMMON PROXY HEADERS
+        # =====================================
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # =====================================
+        # MICROSERVICES ROUTING
+        # =====================================
+
+        location /auth {
+            proxy_pass http://auth_service;
+        }
+
+        location /user {
+            proxy_pass http://auth_service;
+        }
+
+        location /products {
+            proxy_pass http://product_service;
+        }
+
+        location /cart {
+            proxy_pass http://cart_service;
+        }
+
+        location /orders {
+            proxy_pass http://order_service;
+        }
+
+        location /health {
+            default_type text/plain;
+            return 200 "Nginx healthy\n";
+        }
+    }
+}
