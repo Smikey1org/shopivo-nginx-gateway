@@ -1,6 +1,6 @@
 FROM nginx:alpine3.24
 
-# Update Alpine OS packages
+# Update Alpine OS packages.
 RUN apk update && apk upgrade --no-cache
 
 WORKDIR /etc/nginx

@@ -1,0 +1,20 @@
+
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shopivo-nginx-gateway
+  description: NGINX reverse proxy and API gateway routing Shopivo API traffic to Auth, Product, Cart and Order services, with CORS and forwarded headers.
+  links:
+    - title: Nginx Gateway API
+      url: http://api.shopivo.online
+  annotations:
+    github.com/project-slug: Smikey1org/shopivo-nginx-gateway
+    backstage.io/techdocs-ref: dir:.
+spec:
+  # Allowed: service, website, library
+  type: service
+
+  owner: shopivo-nginx-gateway-team
+
+  # Allowed: experimental, production, deprecated
+  lifecycle: production

@@ -1,0 +1,20 @@
+site_name: Shopivo Nginx Gateway
+site_description: Technical documentation for Shopivo Nginx Gateway
+repo_url: https://github.com/Smikey1org/shopivo-nginx-gateway
+edit_uri: edit/main/docs/
+
+plugins:
+  - techdocs-core
+
+nav:
+  - Overview:
+      - Introduction: index.md
+      - Architecture: architecture.md
+
+  - Development:
+      - Local Development: development.md
+      - API Reference: api-reference.md
+
+  - Operations:
+      - Deployment: deployment.md
+      - Troubleshooting: troubleshooting.md
